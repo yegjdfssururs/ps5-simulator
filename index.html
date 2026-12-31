@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080b17" />
+    <title>PS5 Simulator — Console UI</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="console" id="console">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Console home">PS5 <span>SIMULATOR</span></a>
+        <nav class="main-nav" aria-label="Main menu">
+          <button class="nav-item active" data-section="Games">Games</button>
+          <button class="nav-item" data-section="Media">Media</button>
+          <button class="nav-item" data-section="Explore">Explore</button>
+          <button class="nav-item" data-section="Library">Game Library</button>
+        </nav>
+        <div class="top-actions">
+          <span class="network"><i></i> Online</span>
+          <button class="icon-button" id="controller-button" aria-label="Show controller controls" title="Controller controls">⌘</button>
+          <button class="icon-button" id="power-button" aria-label="Power off console" title="Power">⏻</button>
+          <div class="avatar" aria-label="Signed in as Alex">A</div>
+        </div>
+      </header>
+
+      <section class="welcome" aria-live="polite">
+        <div>
+          <p class="eyebrow">MONDAY, OCTOBER 21</p>
+          <h1 id="welcome-title">Good evening, Alex<span>.</span></h1>
+          <p class="subheading" id="welcome-copy">What are you playing today?</p>
+        </div>
+        <div class="clock">
+          <span id="clock-time">8:42</span>
+          <span class="clock-date">PM <b>•</b> 21 OCT</span>
+        </div>
+      </section>
+
+      <section class="games-section" aria-label="Recently played games">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p>
+            <h2 id="shelf-title">Your games</h2>
+          </div>
+          <button class="text-button" id="see-all">View all <span>→</span></button>
+        </div>
+
+        <div class="game-grid" id="game-grid">
+          <button class="game-card selected" data-game="Horizon: Beyond the Wilds" data-tag="CONTINUE YOUR JOURNEY" data-description="The frontier is calling. Your next adventure begins beyond the horizon." style="--art:linear-gradient(145deg,#f9aa58 0%,#b5404c 38%,#371b53 72%,#15172b 100%)">
+            <span class="game-art art-horizon"><span class="sun"></span><span class="mountain"></span><span class="art-label">BEYOND<br />THE WILDS</span></span>
+            <span class="game-info"><span class="game-title">Horizon: Beyond the Wilds</span><span class="game-meta">PS5 · 32% complete</span></span>
+          </button>
+          <button class="game-card" data-game="Neon Drift" data-tag="READY TO RACE" data-description="Own the night in a high-speed city built for fearless drivers." style="--art:linear-gradient(140deg,#53e8ef,#3954b8 48%,#171d50)">
+            <span class="game-art art-neon"><span class="neon-sun"></span><span class="road"></span><span class="art-label">NEON<br />DRIFT</span></span>
+            <span class="game-info"><span class="game-title">Neon Drift</span><span class="game-meta">PS5 · 12 hours played</span></span>
+          </button>
+          <button class="game-card" data-game="The Last Signal" data-tag="NEW EPISODE AVAILABLE" data-description="A quiet transmission. A distant world. Find out who is listening." style="--art:linear-gradient(145deg,#d9bd7a,#4c735e 46%,#142b35)">
+            <span class="game-art art-signal"><span class="moon"></span><span class="signal-line"></span><span class="art-label">THE LAST<br />SIGNAL</span></span>
+            <span class="game-info"><span class="game-title">The Last Signal</span><span class="game-meta">PS5 · New episode</span></span>
+          </button>
+          <button class="game-card" data-game="Skybound" data-tag="CONTINUE YOUR JOURNEY" data-description="Build a home among the clouds and chart your own way through the sky." style="--art:linear-gradient(145deg,#a4e4ff,#4880c8 45%,#294273)">
+            <span class="game-art art-sky"><span class="cloud cloud-one"></span><span class="cloud cloud-two"></span><span class="art-label">SKY<br />BOUND</span></span>
+            <span class="game-info"><span class="game-title">Skybound</span><span class="game-meta">PS5 · 8% complete</span></span>
+          </button>
+          <button class="game-card" data-game="Pixel Kingdom" data-tag="YOUR NEXT FAVORITE" data-description="A tiny kingdom, a huge adventure. Your people are waiting, ruler." style="--art:linear-gradient(140deg,#f6d46e,#ed817a 50%,#8066cf)">
+            <span class="game-art art-pixel"><span class="pixel-crown">♛</span><span class="art-label">PIXEL<br />KINGDOM</span></span>
+            <span class="game-info"><span class="game-title">Pixel Kingdom</span><span class="game-meta">PS5 · 4 hours played</span></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="featured" id="featured" aria-label="Selected game">
+        <div class="featured-glow"></div>
+        <div class="featured-copy">
+          <p class="eyebrow" id="featured-tag">CONTINUE YOUR JOURNEY</p>
+          <h2 id="featured-title">Horizon: Beyond the Wilds</h2>
+          <p id="featured-description">The frontier is calling. Your next adventure begins beyond the horizon.</p>
+          <div class="featured-actions">
+            <button class="primary-button" id="play-button"><span>▶</span> Resume game</button>
+            <button class="secondary-button" id="options-button">⋯ <span>Options</span></button>
+          </div>
+        </div>
+        <div class="featured-art" aria-hidden="true"><div class="featured-orb"></div><div class="featured-ridge ridge-back"></div><div class="featured-ridge ridge-front"></div></div>
+        <div class="progress-label"><span>GAME PROGRESS</span><span>32%</span><div class="progress-track"><i></i></div></div>
+      </section>
+
+      <footer class="bottom-bar">
+        <span><kbd>✕</kbd> Select</span>
+        <span><kbd>○</kbd> Back</span>
+        <span><kbd>☰</kbd> Options</span>
+        <span class="footer-hint">A little escape, whenever you need it.</span>
+      </footer>
+    </main>
+
+    <section class="power-screen hidden" id="power-screen" aria-live="polite">
+      <div class="power-mark">PS5 <span>SIMULATOR</span></div>
+      <div class="power-ring"></div>
+      <h1>Console is off</h1>
+      <p>Your games will be right here when you return.</p>
+      <button class="primary-button" id="turn-on">⏻ &nbsp; Turn on console</button>
+    </section>
+
+    <dialog class="modal" id="game-dialog">
+      <button class="dialog-close" id="dialog-close" aria-label="Close">×</button>
+      <p class="eyebrow">NOW PLAYING</p>
+      <h2 id="dialog-title">Horizon: Beyond the Wilds</h2>
+      <p id="dialog-copy">Launching your game...</p>
+      <div class="launch-status"><i></i> Ready to play</div>
+      <button class="primary-button" id="dialog-done">Back to home</button>
+    </dialog>
+
+    <aside class="toast" id="toast" role="status"></aside>
+    <script id="controls-template" type="text/template">
+      <div class="controls-content"><button class="dialog-close" data-close aria-label="Close">×</button><p class="eyebrow">QUICK GUIDE</p><h2>Controller shortcuts</h2><p><kbd>✕</kbd> Select a game &nbsp; <kbd>←</kbd>/<kbd>→</kbd> Browse games</p><p><kbd>○</kbd> Back to home &nbsp; <kbd>☰</kbd> Game options</p></div>
+    </script>
+  </body>
+</html>
