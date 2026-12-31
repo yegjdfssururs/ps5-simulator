@@ -8,4 +8,4 @@ Open `index.html` in a browser, or serve this directory with any static file ser
 
 ## Publish
 
-This site is deployed with GitHub Pages from the `main` branch, using the repository root.
+The `Deploy to GitHub Pages` workflow publishes the site on pushes to `main`.
